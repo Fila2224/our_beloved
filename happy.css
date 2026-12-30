@@ -1,6 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
-
 * {
     box-sizing: border-box;
 }
@@ -11,147 +9,251 @@ html {
 
 body {
     margin: 0;
+    background: #09000f;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* HERO */
+
+.hero {
     min-height: 100vh;
-    padding: 90px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
 
     background:
-        radial-gradient(ellipse at 50% 5%, #571080 0%, transparent 45%),
-        radial-gradient(ellipse at 80% 45%, #a00080 0%, transparent 40%),
-        linear-gradient(180deg,
-            #08000f 0%,
-            #21002e 25%,
-            #58004d 50%,
-            #a00070 75%,
-            #ff75b9 100%
-        );
+        radial-gradient(ellipse at 50% 45%, #65006f 0%, transparent 55%),
+        linear-gradient(180deg, #09000f, #20002f);
 
-    background-attachment: fixed;
-    color: white;
-    font-family: 'DM Sans', sans-serif;
+    position: relative;
+}
+
+.eyebrow, .number {
+    color: #ff83df;
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(75px, 13vw, 150px);
+    font-weight: 400;
+    margin: 25px 0 0;
+
+    text-shadow:
+        0 0 15px #ff42d6,
+        0 0 50px #c000ff,
+        0 0 100px #8700ff;
+}
+
+.hero > p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(23px, 4vw, 35px);
+    color: #eab9ff;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 40px;
+    color: #b98bc5;
+    font-size: 10px;
+    letter-spacing: 3px;
+    animation: floating 2s infinite;
+}
+
+/* HLAVNÍ POZADÍ */
+
+main {
+    background:
+        radial-gradient(ellipse at 10% 10%, #3b075b 0%, transparent 35%),
+        radial-gradient(ellipse at 90% 50%, #70004f 0%, transparent 35%),
+        radial-gradient(ellipse at 50% 90%, #b90080 0%, transparent 35%),
+        #100018;
+}
+
+/* KAPITOLY */
+
+.chapter {
+    max-width: 950px;
+    margin: auto;
+    padding: 130px 25px;
     text-align: center;
 }
 
-/* NADPIS */
-
-h1 {
+.chapter h2, .ending h2 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(48px, 8vw, 90px);
+    font-size: clamp(38px, 6vw, 65px);
     font-weight: 400;
-    letter-spacing: 3px;
-    color: #fff;
-
-    text-shadow:
-        0 0 10px #ff8be8,
-        0 0 30px #e600ff,
-        0 0 70px #a000ff;
-
-    animation: glow 4s infinite alternate;
-}
-
-/* ÚVOD */
-
-body > p:first-of-type {
-    font-family: 'Playfair Display', serif;
-    font-size: 25px;
-    color: #e8b5ff;
-    margin: 50px auto 130px;
-    text-shadow: 0 0 15px #d000ff;
+    margin: 25px 0 65px;
 }
 
 /* CITÁTY */
 
-body > p:not(:first-of-type) {
-    max-width: 760px;
-    margin: 90px auto;
-    padding: 35px 40px;
-
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(19px, 3vw, 27px);
-    font-style: italic;
-    line-height: 1.8;
-
-    color: #fff0fb;
+.quote {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 40px 35px;
 
     background: linear-gradient(
         135deg,
-        #ffffff12,
-        #ff8de51a
+        #ffffff0d,
+        #ff52d51a
     );
 
-    border: 1px solid #ff8be877;
-    border-radius: 22px;
+    border: 1px solid #e85bdc55;
+    border-radius: 20px;
+
+    backdrop-filter: blur(15px);
 
     box-shadow:
-        0 0 15px #ff00d522,
-        0 0 40px #a000ff22,
-        inset 0 0 20px #ffffff08;
+        0 10px 40px #00000033,
+        0 0 25px #c000ff12;
 
-    backdrop-filter: blur(12px);
     transition: 0.4s ease;
 }
 
-body > p:not(:first-of-type):hover {
-    transform: translateY(-7px) scale(1.02);
-    border-color: #ff9eea;
+.quote:hover {
+    transform: translateY(-7px);
+    border-color: #ff76e8;
     box-shadow:
-        0 0 20px #ff00d5,
-        0 0 60px #d000ff66,
-        inset 0 0 25px #ff8be822;
+        0 10px 40px #00000044,
+        0 0 35px #ff00d555;
+}
+
+.quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 27px);
+    line-height: 1.7;
+    font-style: italic;
+    margin: 0;
+    color: #fff0fc;
 }
 
 /* GIFY */
 
-.tenor-gif-embed {
-    max-width: 330px !important;
-    margin: 45px auto !important;
-    border-radius: 20px;
+.gif {
+    width: 100%;
+    max-width: 300px;
+    margin: 65px auto;
+    border-radius: 18px;
     overflow: hidden;
 
-    border: 1px solid #ff8be8;
+    border: 1px solid #ff75e5;
     box-shadow:
-        0 0 15px #ff00d5,
-        0 0 40px #a000ff66;
+        0 0 20px #ff00c844,
+        0 0 50px #a000ff33;
 
     transition: 0.4s ease;
 }
 
-.tenor-gif-embed:hover {
-    transform: scale(1.06);
+.gif:hover {
+    transform: scale(1.05);
     box-shadow:
-        0 0 25px #ff00d5,
-        0 0 70px #ff00d5;
+        0 0 30px #ff00d5,
+        0 0 70px #a000ff77;
+}
+
+/* ZÁVĚR */
+
+.ending {
+    min-height: 100vh;
+    padding: 140px 25px;
+    text-align: center;
+
+    background:
+        radial-gradient(ellipse at center, #b00083 0%, #50004d 40%, #100018 85%);
+}
+
+.ending h2 {
+    text-shadow: 0 0 30px #ff40d5;
+}
+
+.final-quote {
+    max-width: 850px;
+    margin: 60px auto;
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 5vw, 48px);
+    line-height: 1.8;
+    color: #fff;
+
+    text-shadow:
+        0 0 15px #ff69dd,
+        0 0 45px #ff00cc;
+}
+
+.peace {
+    margin-top: 70px;
+    font-size: 16px;
+    letter-spacing: 8px;
+    color: #ffb6ed;
+    text-shadow: 0 0 20px #ff00cc;
+}
+
+.small {
+    margin-top: 20px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #d7a4d5;
+    line-height: 2;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 65px;
+    padding: 16px 25px;
+
+    border: 1px solid #ff75df;
+    border-radius: 30px;
+
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+
+    transition: 0.3s;
+}
+
+.back:hover {
+    background: #ff43d4;
+    box-shadow: 0 0 30px #ff00d5;
+    transform: translateY(-4px);
 }
 
 /* ANIMACE */
 
-@keyframes glow {
-    from {
-        text-shadow:
-            0 0 10px #ff8be8,
-            0 0 30px #e600ff;
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
     }
 
-    to {
-        text-shadow:
-            0 0 20px #ffb5ed,
-            0 0 50px #ff00d5,
-            0 0 90px #a000ff;
+    50% {
+        transform: translateY(8px);
     }
 }
 
 /* MOBIL */
 
 @media (max-width: 600px) {
-    body {
-        padding: 50px 15px;
+    .chapter {
+        padding: 90px 18px;
     }
 
-    body > p:not(:first-of-type) {
-        padding: 25px 20px;
-        margin: 60px auto;
+    .quote {
+        padding: 28px 22px;
     }
 
-    .tenor-gif-embed {
-        max-width: 260px !important;
+    .ending {
+        padding: 100px 18px;
+    }
+
+    .eyebrow, .number {
+        letter-spacing: 3px;
     }
 }

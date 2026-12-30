@@ -6,9 +6,9 @@ const procenta = document.getElementById("procenta")
 function zmenBarvu() {
     let hue = 120 - (mira * 1.2);
 
-    let barva = `hsl(${hue}, 85%, 55%)`;
-    let glow = `hsl(${hue}, 85%, 55%, 0.4)`;
-    let soft = `hsl(${hue}, 85%, 55%, 0.12)`;
+    let barva = `hsl(${hue}, 100%, 55%)`;
+    let glow = `hsla(${hue}, 100%, 55%, 0.65)`;
+    let soft = `hsla(${hue}, 100%, 55%, 0.15)`;
 
     document.documentElement.style.setProperty("--mood", barva);
     document.documentElement.style.setProperty("--mood-glow", glow);
