@@ -1,0 +1,322 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background:
+        radial-gradient(ellipse at 50% 0%, #48132f 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 80%, #241044 0%, transparent 40%),
+        #090711;
+
+    color: #fff0fa;
+    font-family: 'Space Grotesk', sans-serif;
+    text-align: center;
+}
+
+/* HLAVNÍ NADPIS */
+
+h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    color: #ff315e;
+    text-shadow:
+        0 0 10px #ff315e,
+        0 0 25px #ff315e,
+        0 0 50px #ff315e66;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #ff78b7;
+    text-shadow: 0 0 12px #ff315e55;
+}
+
+h3 {
+    color: #e8c6df;
+}
+
+/* STAV KRITICKÝ */
+
+h4 {
+    display: inline-block;
+    color: #ff5479;
+    background: #ff315e18;
+    border: 1px solid #ff315e;
+    padding: 10px 24px;
+    border-radius: 30px;
+    box-shadow: 0 0 20px #ff315e44;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* HLAVNÍ PANEL */
+
+#zhrouceni,
+#statistika {
+    max-width: 800px;
+    margin: 35px auto;
+    padding: 30px;
+    background: linear-gradient(
+        145deg,
+        rgba(37, 19, 43, 0.95),
+        rgba(15, 10, 25, 0.95)
+    );
+
+    border: 1px solid #78345f;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 25px #ff315e22,
+        0 15px 50px #0008,
+        inset 0 0 30px #a76bff0a;
+}
+
+/* KRITICKÝ STAV */
+
+#deprese {
+    margin: 25px auto;
+    padding: 5px;
+    max-width: 400px;
+
+    background: #ff315e13;
+    border: 1px solid #ff315e;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 15px #ff315e55,
+        inset 0 0 15px #ff315e22;
+}
+
+#deprese h3 {
+    color: #ff315e;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #ff315e;
+}
+
+/* GIF OBRÁZKY */
+
+.tenor-gif-embed {
+    max-width: 350px !important;
+    margin: 25px auto;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 0 25px #ff315e44;
+}
+
+/* ČASOVAČ */
+
+.timer {
+    margin: 30px auto;
+    padding: 25px;
+    max-width: 500px;
+
+    background: rgba(10, 7, 19, 0.9);
+    border: 1px solid #a76bff;
+    border-radius: 18px;
+
+    color: #cbb5df;
+
+    box-shadow:
+        0 0 20px #a76bff33,
+        inset 0 0 20px #a76bff0a;
+}
+
+#timer {
+    display: block;
+    margin-top: 15px;
+
+    font-size: 40px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    color: #ff315e;
+    text-shadow:
+        0 0 10px #ff315e,
+        0 0 25px #ff315e88;
+}
+
+/* PROGRESS BAR */
+
+.progress {
+    width: 100%;
+    height: 16px;
+    margin: 25px 0;
+
+    background: #302030;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 67%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #ff315e,
+        #ff78b7,
+        #a76bff
+    );
+
+    border-radius: 30px;
+
+    box-shadow: 0 0 20px #ff315e;
+}
+
+/* TEXT POD LIŠTOU */
+
+#statistika p {
+    color: #ff78b7;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* TLAČÍTKO */
+
+button {
+    padding: 15px 30px;
+
+    background: linear-gradient(
+        135deg,
+        #ff315e,
+        #a52c94
+    );
+
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+
+    border: 1px solid #ff78b7;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 20px #ff315e55;
+
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+
+    box-shadow:
+        0 0 15px #ff315e,
+        0 0 35px #ff315e88;
+}
+
+/* DOLNÍ TEXT */
+
+h5 {
+    color: #b6a8c6;
+    font-size: 15px;
+    margin-top: 35px;
+}
+
+/* ANIMACE */
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 10px #ff315e44;
+    }
+
+    50% {
+        box-shadow: 0 0 25px #ff315e99;
+    }
+}
+
+#deprese {
+    animation: glow 2s infinite;
+}
+
+/* MOBIL */
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    #zhrouceni,
+    #statistika {
+        padding: 18px;
+    }
+
+    #timer {
+        font-size: 30px;
+    }
+}
+.tenor-gif-embed {
+    position: relative;
+    width: 220px !important;
+    max-width: 25%;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 20px;
+    filter: drop-shadow(0 0 15px #ff00aa);
+}
+
+/* První GIF vlevo */
+.tenor-gif-embed:first-of-type {
+    transform: rotate(-8deg);
+}
+
+/* Druhý GIF vpravo */
+.tenor-gif-embed:last-of-type {
+    transform: rotate(8deg);
+}
+/* DYNAMICKÉ BARVY */
+
+:root {
+    --mood: #ff315e;
+    --mood-glow: #ff315e66;
+    --mood-soft: #ff315e22;
+}
+
+h1 {
+    color: var(--mood);
+    text-shadow: 0 0 10px var(--mood), 0 0 30px var(--mood-glow);
+}
+
+h2 {
+    color: var(--mood);
+}
+
+h4 {
+    color: var(--mood);
+    border-color: var(--mood);
+    background: var(--mood-soft);
+    box-shadow: 0 0 20px var(--mood-glow);
+}
+
+#deprese {
+    border-color: var(--mood);
+    background: var(--mood-soft);
+}
+
+#deprese h3 {
+    color: var(--mood);
+    text-shadow: 0 0 12px var(--mood);
+}
+
+button {
+    background: linear-gradient(135deg, var(--mood), #a52c94);
+    border-color: var(--mood);
+    box-shadow: 0 0 20px var(--mood-glow);
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #72ed79, var(--mood));
+    box-shadow: 0 0 20px var(--mood);
+    transition: width 0.5s ease, background 0.5s ease;
+}
+
+#statistika p {
+    color: var(--mood);
+}
+
+body {
+    transition: background 0.5s ease;
+}
