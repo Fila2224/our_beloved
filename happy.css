@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
 
 * {
     box-sizing: border-box;
@@ -11,149 +11,147 @@ html {
 
 body {
     margin: 0;
-    padding: 100px 20px;
     min-height: 100vh;
+    padding: 90px 20px;
 
-    background: linear-gradient(
-        180deg,
-        #050505 0%,
-        #171717 18%,
-        #454545 40%,
-        #999999 65%,
-        #dedede 85%,
-        #f7f5ef 100%
-    );
+    background:
+        radial-gradient(ellipse at 50% 5%, #571080 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 45%, #a00080 0%, transparent 40%),
+        linear-gradient(180deg,
+            #08000f 0%,
+            #21002e 25%,
+            #58004d 50%,
+            #a00070 75%,
+            #ff75b9 100%
+        );
 
-    color: #f5f5f5;
+    background-attachment: fixed;
+    color: white;
     font-family: 'DM Sans', sans-serif;
     text-align: center;
 }
 
-/* Nadpis */
+/* NADPIS */
 
 h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(45px, 8vw, 90px);
+    font-size: clamp(48px, 8vw, 90px);
     font-weight: 400;
     letter-spacing: 3px;
-    margin-bottom: 30px;
+    color: #fff;
 
-    color: white;
-    animation: appear 2s ease both;
+    text-shadow:
+        0 0 10px #ff8be8,
+        0 0 30px #e600ff,
+        0 0 70px #a000ff;
+
+    animation: glow 4s infinite alternate;
 }
 
-/* Úvodní text */
+/* ÚVOD */
 
-body > p:nth-of-type(1) {
+body > p:first-of-type {
     font-family: 'Playfair Display', serif;
-    font-size: 23px;
-    color: #aaa;
-    margin-bottom: 120px;
+    font-size: 25px;
+    color: #e8b5ff;
+    margin: 50px auto 130px;
+    text-shadow: 0 0 15px #d000ff;
 }
 
-/* Citáty */
+/* CITÁTY */
 
-p {
-    max-width: 700px;
+body > p:not(:first-of-type) {
+    max-width: 760px;
     margin: 90px auto;
-    padding: 30px;
+    padding: 35px 40px;
 
     font-family: 'Playfair Display', serif;
     font-size: clamp(19px, 3vw, 27px);
-    line-height: 1.8;
     font-style: italic;
+    line-height: 1.8;
 
-    color: #f0f0f0;
-    transition: 0.6s ease;
+    color: #fff0fb;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff12,
+        #ff8de51a
+    );
+
+    border: 1px solid #ff8be877;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 15px #ff00d522,
+        0 0 40px #a000ff22,
+        inset 0 0 20px #ffffff08;
+
+    backdrop-filter: blur(12px);
+    transition: 0.4s ease;
 }
 
-/* Postupné zesvětlování citátů */
-
-p:nth-of-type(4) {
-    color: #eeeeee;
+body > p:not(:first-of-type):hover {
+    transform: translateY(-7px) scale(1.02);
+    border-color: #ff9eea;
+    box-shadow:
+        0 0 20px #ff00d5,
+        0 0 60px #d000ff66,
+        inset 0 0 25px #ff8be822;
 }
 
-p:nth-of-type(5) {
-    color: #e0e0e0;
-}
-
-p:nth-of-type(6) {
-    color: #d0d0d0;
-}
-
-p:nth-of-type(7) {
-    color: #c0c0c0;
-}
-
-p:nth-of-type(8) {
-    color: #b0b0b0;
-}
-
-p:nth-of-type(9) {
-    color: #999999;
-}
-
-p:nth-of-type(10) {
-    color: #777777;
-}
-
-p:nth-of-type(11) {
-    color: #555555;
-}
-
-/* GIFy */
+/* GIFY */
 
 .tenor-gif-embed {
     max-width: 330px !important;
     margin: 45px auto !important;
     border-radius: 20px;
     overflow: hidden;
-    filter: grayscale(100%) contrast(0.9);
-    opacity: 0.85;
-    transition: 0.5s ease;
+
+    border: 1px solid #ff8be8;
+    box-shadow:
+        0 0 15px #ff00d5,
+        0 0 40px #a000ff66;
+
+    transition: 0.4s ease;
 }
 
 .tenor-gif-embed:hover {
-    filter: grayscale(0%);
-    opacity: 1;
-    transform: scale(1.04);
+    transform: scale(1.06);
+    box-shadow:
+        0 0 25px #ff00d5,
+        0 0 70px #ff00d5;
 }
 
-/* Závěrečný pocit klidu */
+/* ANIMACE */
 
-body > p:last-child {
-    color: #252525;
-    font-size: clamp(24px, 4vw, 34px);
-    font-style: normal;
-    margin-top: 150px;
-    margin-bottom: 100px;
-}
-
-/* Animace */
-
-@keyframes appear {
+@keyframes glow {
     from {
-        opacity: 0;
-        transform: translateY(25px);
+        text-shadow:
+            0 0 10px #ff8be8,
+            0 0 30px #e600ff;
     }
 
     to {
-        opacity: 1;
-        transform: translateY(0);
+        text-shadow:
+            0 0 20px #ffb5ed,
+            0 0 50px #ff00d5,
+            0 0 90px #a000ff;
     }
 }
 
+/* MOBIL */
+
 @media (max-width: 600px) {
     body {
-        padding: 60px 15px;
+        padding: 50px 15px;
     }
 
-    p {
+    body > p:not(:first-of-type) {
+        padding: 25px 20px;
         margin: 60px auto;
-        padding: 15px;
     }
 
     .tenor-gif-embed {
-        max-width: 250px !important;
+        max-width: 260px !important;
     }
 }
